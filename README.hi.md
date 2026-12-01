@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hidden-risk-map-hero-en-dark.webp">
-  <img src="docs/assets/dsh-hidden-risk-map-hero-en-light.webp" width="100%" alt="dsh-hidden-risk-map बैनर: बाईं ओर प्लगइन की स्थिति और दो मूल्य-पंक्तियाँ; दाईं ओर सात नमूना पंक्तियों का मानचित्र — अमोनिया, स्टील, सीमित स्थान, धूल और ठेकेदार क्रमशः अनुच्छेद 12, 4, 13, 11 और 3 पर; कार्यशाला की तेल-पंक्ति किसी कीवर्ड से नहीं मिली और अनमैप्ड दिखाई गई; अमोनिया टैंक की अग्नि-सामग्री पंक्ति अनुच्छेद 2 से अन्य प्रावधानों को भेजी गई; पाद में 1 अनमैप्ड पंक्ति, issues[] 2 warn, skipped[] 3">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-hero-en-light.webp" width="100%" alt="dsh-hidden-risk-map बैनर: बाईं ओर प्लगइन की स्थिति और दो मूल्य-पंक्तियाँ; दाईं ओर सात नमूना पंक्तियों का मानचित्र — अमोनिया, स्टील, सीमित स्थान, धूल और ठेकेदार क्रमशः अनुच्छेद 12, 4, 13, 11 और 3 पर; कार्यशाला की तेल-पंक्ति किसी कीवर्ड से नहीं मिली और अनमैप्ड दिखाई गई; अमोनिया टैंक की अग्नि-सामग्री पंक्ति अनुच्छेद 2 से अन्य प्रावधानों को भेजी गई; पाद में 1 अनमैप्ड पंक्ति, issues[] 2 warn, skipped[] 3">
 </picture>
 
 # dsh-hidden-risk-map
@@ -46,11 +46,11 @@ dsh plugin --profile <name> add dsh-hidden-risk-map
 - **यह क्या नहीं करता**: अनुपालन का निर्णय नहीं देता, दायित्व तय नहीं करता, समीक्षक का विकल्प नहीं है; यह भी तय नहीं करता कि कोई मामला बृहत् दुर्घटना-जोखिम है या नहीं — उसके लिए स्थल-निरीक्षण और पेशेवर निर्णय चाहिए।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hidden-risk-map-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-hidden-risk-map-flow-v5-light.svg" width="100%" alt="dsh-hidden-risk-map संरचना: सात नमूना पंक्तियाँ सात परिणामों (अनुच्छेद 3, 4, 11, 12, 13, अनुच्छेद 2 अन्य प्रावधान और कोई धारा नहीं) के सामने मैट्रिक्स बनाती हैं; हर पंक्ति पहले शाब्दिक कीवर्ड पर गिरती है, अग्नि वाली पंक्ति अनुच्छेद 2 की सीमा पार करती है और बिना कीवर्ड वाली पंक्ति HR-001 अनमैप्ड निष्कर्ष के रूप में कोई-धारा-नहीं कॉलम में रहती है; नीचे चार नियमों की स्थिति और issues[] / skipped[] आउटपुट हैं; निर्णय समीक्षक का है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-flow-v5-light.svg" width="100%" alt="dsh-hidden-risk-map संरचना: सात नमूना पंक्तियाँ सात परिणामों (अनुच्छेद 3, 4, 11, 12, 13, अनुच्छेद 2 अन्य प्रावधान और कोई धारा नहीं) के सामने मैट्रिक्स बनाती हैं; हर पंक्ति पहले शाब्दिक कीवर्ड पर गिरती है, अग्नि वाली पंक्ति अनुच्छेद 2 की सीमा पार करती है और बिना कीवर्ड वाली पंक्ति HR-001 अनमैप्ड निष्कर्ष के रूप में कोई-धारा-नहीं कॉलम में रहती है; नीचे चार नियमों की स्थिति और issues[] / skipped[] आउटपुट हैं; निर्णय समीक्षक का है">
 </picture>
 
-![dsh-hidden-risk-map का असली टर्मिनल रन](docs/assets/dsh-hidden-risk-map-demo.gif)
+![dsh-hidden-risk-map का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

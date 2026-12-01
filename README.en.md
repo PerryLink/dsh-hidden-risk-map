@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hidden-risk-map-hero-en-dark.webp">
-  <img src="docs/assets/dsh-hidden-risk-map-hero-en-light.webp" width="100%" alt="dsh-hidden-risk-map banner: left is the plugin positioning and two value lines; right is a seven-row sample ledger map — ammonia, steel, confined space, dust and contractor rows hit Articles 12, 4, 13, 11 and 3; the workshop oil-spill row hits no keyword and is highlighted as unmapped; the ammonia-tank fire-equipment row is rerouted by Article 2; footer counts 1 unmapped row, issues[] 2 warn, skipped[] 3">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-hero-en-light.webp" width="100%" alt="dsh-hidden-risk-map banner: left is the plugin positioning and two value lines; right is a seven-row sample ledger map — ammonia, steel, confined space, dust and contractor rows hit Articles 12, 4, 13, 11 and 3; the workshop oil-spill row hits no keyword and is highlighted as unmapped; the ammonia-tank fire-equipment row is rerouted by Article 2; footer counts 1 unmapped row, issues[] 2 warn, skipped[] 3">
 </picture>
 
 # dsh-hidden-risk-map
@@ -48,8 +48,8 @@ dsh plugin --profile <name> add dsh-hidden-risk-map
 - **What it does not do**: no compliance verdict, no liability finding, no replacement for the reviewer; it does not decide whether an item is a major accident hazard — that needs a site visit and professional judgement.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hidden-risk-map-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-hidden-risk-map-flow-v5-light.svg" width="100%" alt="dsh-hidden-risk-map structure: seven sample ledger rows against seven outcomes (Articles 3, 4, 11, 12, 13, Article 2 other provisions, and no clause) form a mapping matrix; each row lands on the first literal keyword hit, a row matching Article 12 but touching fire is handed across the Article 2 boundary, and a row with no keyword hit stays in the gap column as an HR-001 unmapped finding; below are the four rule states and the issues[] / skipped[] report exits, with the verdict left to the reviewer">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-flow-v5-light.svg" width="100%" alt="dsh-hidden-risk-map structure: seven sample ledger rows against seven outcomes (Articles 3, 4, 11, 12, 13, Article 2 other provisions, and no clause) form a mapping matrix; each row lands on the first literal keyword hit, a row matching Article 12 but touching fire is handed across the Article 2 boundary, and a row with no keyword hit stays in the gap column as an HR-001 unmapped finding; below are the four rule states and the issues[] / skipped[] report exits, with the verdict left to the reviewer">
 </picture>
 
 ## Three-step setup
@@ -112,7 +112,7 @@ Search for "Safety Compliance Suite" in WorkBuddy / Coze (this check is one part
 
 ### Examples
 
-![dsh-hidden-risk-map: real terminal run](docs/assets/dsh-hidden-risk-map-demo.gif)
+![dsh-hidden-risk-map: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

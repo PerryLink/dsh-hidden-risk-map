@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hidden-risk-map-hero-en-dark.webp">
-  <img src="docs/assets/dsh-hidden-risk-map-hero-en-light.webp" width="100%" alt="Banner do dsh-hidden-risk-map: à esquerda, o posicionamento e duas linhas de valor; à direita, o mapa de sete linhas de exemplo: amônia, aço, espaço confinado, poeira e empreiteiro apontam para os artigos 12, 4, 13, 11 e 3; a linha de óleo no piso não casa com nenhuma palavra-chave e é destacada como não mapeada; a linha de equipamentos de incêndio na área de amônia é redirecionada pelo artigo 2; o rodapé conta 1 linha não mapeada, issues[] 2 warn e skipped[] 3">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-hero-en-light.webp" width="100%" alt="Banner do dsh-hidden-risk-map: à esquerda, o posicionamento e duas linhas de valor; à direita, o mapa de sete linhas de exemplo: amônia, aço, espaço confinado, poeira e empreiteiro apontam para os artigos 12, 4, 13, 11 e 3; a linha de óleo no piso não casa com nenhuma palavra-chave e é destacada como não mapeada; a linha de equipamentos de incêndio na área de amônia é redirecionada pelo artigo 2; o rodapé conta 1 linha não mapeada, issues[] 2 warn e skipped[] 3">
 </picture>
 
 # dsh-hidden-risk-map
@@ -46,11 +46,11 @@ dsh plugin --profile <name> add dsh-hidden-risk-map
 - **O que não faz**: não dita conformidade, não atribui responsabilidade e não substitui o revisor; também não decide se um assunto constitui um risco maior — isso exige inspeção no local e juízo profissional.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hidden-risk-map-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-hidden-risk-map-flow-v5-light.svg" width="100%" alt="Diagrama do dsh-hidden-risk-map: sete linhas de exemplo contra sete resultados (artigos 3, 4, 11, 12, 13, artigo 2 outras disposições e sem cláusula) formam uma matriz; cada linha cai na primeira palavra-chave, a que toca incêndio cruza o limite do artigo 2 e a que não coincide fica na coluna sem cláusula como achado HR-001; abaixo, o estado das quatro regras e as saídas issues[] / skipped[]; a conclusão fica com o revisor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-flow-v5-light.svg" width="100%" alt="Diagrama do dsh-hidden-risk-map: sete linhas de exemplo contra sete resultados (artigos 3, 4, 11, 12, 13, artigo 2 outras disposições e sem cláusula) formam uma matriz; cada linha cai na primeira palavra-chave, a que toca incêndio cruza o limite do artigo 2 e a que não coincide fica na coluna sem cláusula como achado HR-001; abaixo, o estado das quatro regras e as saídas issues[] / skipped[]; a conclusão fica com o revisor">
 </picture>
 
-![dsh-hidden-risk-map: execução real de terminal](docs/assets/dsh-hidden-risk-map-demo.gif)
+![dsh-hidden-risk-map: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

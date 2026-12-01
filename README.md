@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hidden-risk-map-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-hidden-risk-map-hero-zh-light.webp" width="100%" alt="dsh-hidden-risk-map 横幅：左侧是插件定位与两行价值句；右侧是示例台账七行的映射卡——液氨、炼钢、有限空间、粉尘、承包单位分别命中第十二、第四、第十三、第十一、第三条，车间油污没有任何关键词命中而高亮为未映射，液氨罐区消防设施缺失标出第二条改查其他规定；页脚统计未映射 1 行、issues[] 2 warn、skipped[] 3">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-hero-zh-light.webp" width="100%" alt="dsh-hidden-risk-map 横幅：左侧是插件定位与两行价值句；右侧是示例台账七行的映射卡——液氨、炼钢、有限空间、粉尘、承包单位分别命中第十二、第四、第十三、第十一、第三条，车间油污没有任何关键词命中而高亮为未映射，液氨罐区消防设施缺失标出第二条改查其他规定；页脚统计未映射 1 行、issues[] 2 warn、skipped[] 3">
 </picture>
 
 # dsh-hidden-risk-map
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-hidden-risk-map
 
 ## 它是什么
 
-![dsh-hidden-risk-map 真实终端运行](docs/assets/dsh-hidden-risk-map-demo.gif)
+![dsh-hidden-risk-map 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -52,8 +52,8 @@ dsh plugin --profile <name> add dsh-hidden-risk-map
 - **它不做什么**：不判合规、不认定责任、不替代审核人；也不判定某事项是否构成重大事故隐患——那需要现场核查与专业判断。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hidden-risk-map-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-hidden-risk-map-flow-v5-light.svg" width="100%" alt="dsh-hidden-risk-map 结构图：七行示例台账与七个结果列（第三、第四、第十一、第十二、第十三、第二条其他规定、无条款）组成映射矩阵；每行按首个字面关键词命中落到行业条款，第十二条命中后若涉及消防等则越过第二条边界改查其他规定，完全没有关键词命中的行留在无条款列并成为 HR-001 未映射发现；下方是四条规则的状态栏和 issues[] / skipped[] 两个报告出口，结论留给审核人">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-flow-v5-light.svg" width="100%" alt="dsh-hidden-risk-map 结构图：七行示例台账与七个结果列（第三、第四、第十一、第十二、第十三、第二条其他规定、无条款）组成映射矩阵；每行按首个字面关键词命中落到行业条款，第十二条命中后若涉及消防等则越过第二条边界改查其他规定，完全没有关键词命中的行留在无条款列并成为 HR-001 未映射发现；下方是四条规则的状态栏和 issues[] / skipped[] 两个报告出口，结论留给审核人">
 </picture>
 
 ## 三步上手
