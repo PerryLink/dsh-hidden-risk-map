@@ -11,8 +11,6 @@
 
 Comprobador de datos para DeepSeek Harness: lee un registro de riesgos (una fila por riesgo registrado, con las columnas que ese registro realmente trae), aplica el paquete de reglas versionado (HR-001..HR-004) mediante coincidencia literal de palabras clave y solo informa de las carencias que puede señalar fila por fila: sin veredicto de cumplimiento ni atribución de responsabilidad.
 
-Última verificación: DeepSeek Harness.
-
 Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
