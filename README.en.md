@@ -7,13 +7,13 @@
 
 # dsh-hidden-risk-map
 
-Current version `0.2.13`.
+Current version `0.2.14`.
 
 **Map every row of a safety hazard ledger onto candidate clauses of the major-accident-hazard determination standard — see which row is missing which clause, and why; the verdict stays with the reviewer.**
 
 A data checker for DeepSeek Harness: it reads one safety hazard ledger (one row per recorded hazard, with the columns the ledger actually carries), runs the packaged versioned rule pack (HR-001..HR-004) over literal keyword matching, and reports only the gaps it can point to row by row — no compliance verdict, no liability finding.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
