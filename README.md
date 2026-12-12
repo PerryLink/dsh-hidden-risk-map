@@ -7,13 +7,13 @@
 
 # dsh-hidden-risk-map
 
-当前版本 `0.2.15`。
+当前版本 `0.2.16`。
 
 **把安全隐患台账逐行映射到《工贸企业重大事故隐患判定标准》的候选条款——输出「哪一行、差哪一条、为什么」，定性结论留给审核人。**
 
 面向 DeepSeek Harness 的数据型核查插件：读取一份安全隐患台账（每条已登记隐患一行，带台账实际有的列），按随包的版本化规则包（HR-001..HR-004）做字面关键词映射，只列台账自身能逐条指认的缺口，不判合规、不认定责任。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-alpha.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
