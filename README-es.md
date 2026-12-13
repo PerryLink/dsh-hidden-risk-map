@@ -50,9 +50,9 @@ dsh plugin --profile <name> add dsh-hidden-risk-map
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-flow-v5-light.svg" width="100%" alt="Diagrama de dsh-hidden-risk-map: siete filas de ejemplo frente a siete resultados (artículos 3, 4, 11, 12, 13, artículo 2 otras disposiciones y sin cláusula) forman una matriz; cada fila cae en la primera palabra clave, la que toca incendio cruza el límite del artículo 2 y la que no coincide queda en la columna sin cláusula como hallazgo HR-001; abajo, el estado de las cuatro reglas y las salidas issues[] / skipped[]; la conclusión queda en el revisor">
 </picture>
 
-![dsh-hidden-risk-map: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-demo.gif)
+![dsh-hidden-risk-map: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 ## Instalación en tres pasos
 

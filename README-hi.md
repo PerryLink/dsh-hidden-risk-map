@@ -50,9 +50,9 @@ dsh plugin --profile <name> add dsh-hidden-risk-map
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-flow-v5-light.svg" width="100%" alt="dsh-hidden-risk-map संरचना: सात नमूना पंक्तियाँ सात परिणामों (अनुच्छेद 3, 4, 11, 12, 13, अनुच्छेद 2 अन्य प्रावधान और कोई धारा नहीं) के सामने मैट्रिक्स बनाती हैं; हर पंक्ति पहले शाब्दिक कीवर्ड पर गिरती है, अग्नि वाली पंक्ति अनुच्छेद 2 की सीमा पार करती है और बिना कीवर्ड वाली पंक्ति HR-001 अनमैप्ड निष्कर्ष के रूप में कोई-धारा-नहीं कॉलम में रहती है; नीचे चार नियमों की स्थिति और issues[] / skipped[] आउटपुट हैं; निर्णय समीक्षक का है">
 </picture>
 
-![dsh-hidden-risk-map का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-demo.gif)
+![dsh-hidden-risk-map का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 ## तीन चरणों में शुरुआत
 

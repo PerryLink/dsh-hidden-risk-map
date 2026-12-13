@@ -7,7 +7,7 @@
 
 # dsh-hidden-risk-map
 
-Current version `0.2.17`.
+Current version `0.2.18`.
 
 **Map every row of a safety hazard ledger onto candidate clauses of the major-accident-hazard determination standard — see which row is missing which clause, and why; the verdict stays with the reviewer.**
 
@@ -112,9 +112,9 @@ Search for "Safety Compliance Suite" in WorkBuddy / Coze (this check is one part
 
 ### Examples
 
-![dsh-hidden-risk-map: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-demo.gif)
+![dsh-hidden-risk-map: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one. The detailed walkthrough below is the plugin's **real output** on its own `HR-001` fixture, not an illustration; the table that follows covers the shorter cases.
 
