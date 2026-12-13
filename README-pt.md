@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-hero-en-light.webp" width="100%" alt="Banner do dsh-hidden-risk-map: à esquerda, o posicionamento e duas linhas de valor; à direita, o mapa de sete linhas de exemplo: amônia, aço, espaço confinado, poeira e empreiteiro apontam para os artigos 12, 4, 13, 11 e 3; a linha de óleo no piso não casa com nenhuma palavra-chave e é destacada como não mapeada; a linha de equipamentos de incêndio na área de amônia é redirecionada pelo artigo 2; o rodapé conta 1 linha não mapeada, issues[] 2 warn e skipped[] 3">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado da ferramenta dsh-hidden-risk-map: a chamada hidden_risk_map expandida na interface web do DeepSeek Harness, com os seus argumentos de entrada e o relatório de saída">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representação da interface web do resultado de <code>hidden_risk_map</code> — o caminho do registo de riscos como entrada e o relatório Markdown real de mapeamento de cláusulas como saída (1 warn, 3 verificações não executadas). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-hidden-risk-map
 
-Versão atual `0.2.19`.
+Versão atual `0.2.20`.
 
 **Leva cada linha de um registo de riscos aos artigos candidatos da norma de determinação de riscos maiores — mostra «que linha, que artigo falta e porquê», e o veredicto fica com o revisor.**
 
@@ -360,7 +359,7 @@ node samples/quickstart/run.mjs --json
 # => {"tool":"hidden_risk_map","issueCount":1,"summary":{"error":0,"warn":1,"info":0},"skippedCount":3}
 ```
 
-A entrada do teste está em `samples/quickstart/input/`, a saída esperada em `samples/quickstart/expected/result.json` e a captura em `docs/assets/quickstart.png`. As imagens do README são geradas por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) como o conjunto hero `docs/assets/dsh-hidden-risk-map-hero-{zh,en}-{light,dark}.webp` e `docs/assets/dsh-hidden-risk-map-flow-v5-{light,dark}.svg`; voltar a executá-lo é seguro. As imagens antigas de versão única ficam em `docs/assets/` para links externos, e os README citam apenas o conjunto novo (hero + flow-v5).
+A entrada do teste está em `samples/quickstart/input/`, a saída esperada em `samples/quickstart/expected/result.json` e a captura em `docs/assets/quickstart.png`. O **hero do README é agora uma captura real**, `docs/assets/dsh-hidden-risk-map-tool-card-2026-12-13.png`, tirada com Playwright depois de a interface web do DSH v0.3.0-rc.1 renderizar uma sessão fixture com a saída real da ferramenta criada pela tuberia de `00-live/fleet-2026-12-13/assets/toolview-capture/` num `DSH_HOME` isolado (2026-12-13); o diagrama de estrutura e os banners hero programáticos continuam a ser gerados por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow, pode ser reexecutado), e as imagens antigas de versão única ficam em `docs/assets/` para links externos.
 
 Tópicos: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `hidden`, `risk`, `map`
 

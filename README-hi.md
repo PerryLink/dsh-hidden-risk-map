@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-hero-en-light.webp" width="100%" alt="dsh-hidden-risk-map बैनर: बाईं ओर प्लगइन की स्थिति और दो मूल्य-पंक्तियाँ; दाईं ओर सात नमूना पंक्तियों का मानचित्र — अमोनिया, स्टील, सीमित स्थान, धूल और ठेकेदार क्रमशः अनुच्छेद 12, 4, 13, 11 और 3 पर; कार्यशाला की तेल-पंक्ति किसी कीवर्ड से नहीं मिली और अनमैप्ड दिखाई गई; अमोनिया टैंक की अग्नि-सामग्री पंक्ति अनुच्छेद 2 से अन्य प्रावधानों को भेजी गई; पाद में 1 अनमैप्ड पंक्ति, issues[] 2 warn, skipped[] 3">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-tool-card-2026-12-13.png" width="100%" alt="dsh-hidden-risk-map का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में hidden_risk_map कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और आउटपुट रिपोर्ट के साथ">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>hidden_risk_map</code> टूल-परिणाम का Web UI रेंडर — इनपुट में सुरक्षा-जोखिम लेजर का पाथ और आउटपुट में टूल की वास्तविक Markdown क्लॉज़-मैपिंग रिपोर्ट (1 warn, 3 जाँचें नहीं चलीं)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-hidden-risk-map
 
-वर्तमान संस्करण `0.2.19`।
+वर्तमान संस्करण `0.2.20`।
 
 **सुरक्षा-जोखिम रजिस्टर की हर पंक्ति को बृहत् दुर्घटना-जोखिम निर्धारण मानक के संभावित अनुच्छेदों तक मिलाएँ — देखें कौन-सी पंक्ति में कौन-सा अनुच्छेद छूटा और क्यों; अंतिम निर्णय समीक्षक का।**
 
@@ -360,7 +359,7 @@ node samples/quickstart/run.mjs --json
 # => {"tool":"hidden_risk_map","issueCount":1,"summary":{"error":0,"warn":1,"info":0},"skippedCount":3}
 ```
 
-नमूना इनपुट `samples/quickstart/input/` में, अपेक्षित आउटपुट `samples/quickstart/expected/result.json` में, और स्क्रीनशॉट `docs/assets/quickstart.png` में है। README चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) से hero सेट `docs/assets/dsh-hidden-risk-map-hero-{zh,en}-{light,dark}.webp` और `docs/assets/dsh-hidden-risk-map-flow-v5-{light,dark}.svg` के रूप में बनते हैं; दोबारा चलाना सुरक्षित है। पुराने एकल-संस्करण चित्र बाहरी लिंक के लिए `docs/assets/` में रखे गए हैं, और README केवल नए हीरो + flow-v5 सेट का उल्लेख करते हैं।
+नमूना इनपुट `samples/quickstart/input/` में, अपेक्षित आउटपुट `samples/quickstart/expected/result.json` में, और स्क्रीनशॉट `docs/assets/quickstart.png` में है। README का **hero अब वास्तविक स्क्रीनशॉट है**, `docs/assets/dsh-hidden-risk-map-tool-card-2026-12-13.png`, जिसे DSH v0.3.0-rc.1 Web UI द्वारा वास्तविक टूल-आउटपुट वाले सत्र को रेंडर करने के बाद Playwright से लिया गया; सत्र `00-live/fleet-2026-12-13/assets/toolview-capture/` की पाइपलाइन ने अलग `DSH_HOME` में बनाया (2026-12-13); संरचना-आरेख और प्रोग्रामेटिक hero बैनर अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Python + Pillow, दोबारा चलाना सुरक्षित), और पुराने एकल-संस्करण चित्र बाहरी लिंक के लिए `docs/assets/` में रखे गए हैं।
 
 विषय: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `hidden`, `risk`, `map`
 

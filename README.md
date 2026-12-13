@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-hero-zh-light.webp" width="100%" alt="dsh-hidden-risk-map 横幅：左侧是插件定位与两行价值句；右侧是示例台账七行的映射卡——液氨、炼钢、有限空间、粉尘、承包单位分别命中第十二、第四、第十三、第十一、第三条，车间油污没有任何关键词命中而高亮为未映射，液氨罐区消防设施缺失标出第二条改查其他规定；页脚统计未映射 1 行、issues[] 2 warn、skipped[] 3">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-tool-card-2026-12-13.png" width="100%" alt="dsh-hidden-risk-map 真实工具结果卡片：DeepSeek Harness Web UI 中 hidden_risk_map 工具调用展开后的输入参数与输出映射报告">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>hidden_risk_map</code> 工具结果的真实渲染——输入为安全隐患台账文件路径，输出为工具真实返回的 Markdown 条款映射报告（1 条 warn、3 项检查未执行）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-hidden-risk-map
 
-当前版本 `0.2.19`。
+当前版本 `0.2.20`。
 
 **把安全隐患台账逐行映射到《工贸企业重大事故隐患判定标准》的候选条款——输出「哪一行、差哪一条、为什么」，定性结论留给审核人。**
 
@@ -349,7 +348,7 @@ node samples/quickstart/run.mjs --json
 # => {"tool":"hidden_risk_map","issueCount":1,"summary":{"error":0,"warn":1,"info":0},"skippedCount":3}
 ```
 
-样例输入在 `samples/quickstart/input/`，期望输出在 `samples/quickstart/expected/result.json`，截图见 `docs/assets/quickstart.png`。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow），出 `docs/assets/dsh-hidden-risk-map-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-hidden-risk-map-flow-v5-{light,dark}.svg`，可重复执行；旧的单版流程图与演示图保留在 `docs/assets/` 供外链使用，README 只引用新生成的 hero 与 flow-v5。
+样例输入在 `samples/quickstart/input/`，期望输出在 `samples/quickstart/expected/result.json`，截图见 `docs/assets/quickstart.png`。README 的 hero 已换成真实截图 `docs/assets/dsh-hidden-risk-map-tool-card-2026-12-13.png`——由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH v0.3.0-rc.1 Web UI 渲染并 Playwright 截图（2026-12-13）；结构图与程序化 hero 横幅仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 生成（Python + Pillow，可重复执行），旧的单版流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `hidden`, `risk`, `map`
 

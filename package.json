@@ -1,6 +1,6 @@
 {
   "name": "dsh-hidden-risk-map",
-  "version": "0.2.19",
+  "version": "0.2.20",
   "description": "安全隐患台账→《工贸企业重大事故隐患判定标准》（应急管理部令第10号）条款映射提示（仅提示差异，不作出定性结论）",
   "type": "module",
   "main": "lib/index.mjs",
@@ -27,6 +27,7 @@
     "CHANGELOG.md",
     "SECURITY.md",
     "docs/assets/quickstart.png",
+    "docs/assets/dsh-hidden-risk-map-tool-card-2026-12-13.png",
     "samples",
     "TROUBLESHOOTING.md"
   ],
