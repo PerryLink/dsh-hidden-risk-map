@@ -7,7 +7,7 @@
 
 # dsh-hidden-risk-map
 
-当前版本 `0.2.18`。
+当前版本 `0.2.19`。
 
 **把安全隐患台账逐行映射到《工贸企业重大事故隐患判定标准》的候选条款——输出「哪一行、差哪一条、为什么」，定性结论留给审核人。**
 
@@ -49,7 +49,6 @@ dsh plugin --profile <name> add dsh-hidden-risk-map
 - **给谁用**：安全管理员、隐患排查岗；不用懂命令行，在对话里把材料交给它即可。
 - **你交什么**：这项核对用到的原始材料（表格、清单或文书）；不改原件。Excel 可先转成 JSON/YAML，对话里也能代转。
 - **它交什么**：一份「哪一行、差哪一条、为什么」的线索清单；没能执行的检查逐条列入 `skipped` 并写明原因。
-- **它不做什么**：不判合规、不认定责任、不替代审核人；也不判定某事项是否构成重大事故隐患——那需要现场核查与专业判断。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-flow-v5-dark.svg">
@@ -286,6 +285,15 @@ entries:
 - **`dsh plugin add` 报版本不兼容。** peer 范围覆盖 `0.1.x` 与 `0.2.x`；若运行时在其之外，可显式豁免：`dsh plugin --profile <name> allow-version dsh-hidden-risk-map@<version> --dsh-version <runtime> --accept-risk`
 - **`check` 报 `manifest-peers` 失败。** 静态检查器比对的是一份早于 0.2 世代的硬编码 peer 范围；安装期的 peer 校验以运行时为准，声明的范围才是正确的。这是 `dsh-plugin-dev` 的已知上游问题。
 - **报告问题。** 在 <https://github.com/PerryLink/dsh-hidden-risk-map/issues> 提交，附上插件版本、DSH 宿主版本、所用命令或工具调用、最小化且已脱敏的输入与实际/期望结果；不要粘贴凭据、令牌、个人数据或受封存的证据原文。
+
+## 它不做什么
+
+- **不下定性结论。** 它只列出材料内部能逐条指认的差异与所引依据，不判合规、不认定责任、不替代审核人。它不判定某事项是否构成重大事故隐患，也不判定行业归类或整改是否到位——那需要现场核查与专业判断。结论交给安全管理人员与现场核查人员。
+- **不联网、不调用模型、不上传材料。** 核对全部在本机完成（纯 ESM，无网络请求、无遥测），材料不离开本机。
+- **不修改原始材料。** 工具只读你交出的文本；原件自始至终不被写入、移动或覆盖。
+- **规则只覆盖规则包里声明的条款。** 本包实现 HR-001 至 HR-004 共 4 条规则；规则未覆盖的事项不予判断，没命中不等于没有差异，未能执行的检查逐条写入 `skipped` 并写明原因。条款映射依据人工归纳的字面关键词，不是标准原文；关键词未覆盖的写法会落入「无条款」或漏映射，需人工复核；不做现场检查。
+- **输入只认 JSON/YAML。** 不解析 Excel、Word、PDF 或扫描件，也不做 OCR；Excel 需先转成 JSON/YAML。无法解析的输入会如实报错，不会被猜测补齐。
+- **不承诺替代专业判断。** `issues` 为空不代表材料没有问题；请把 `issues` 与 `skipped` 一起读完，再结合安全管理人员与现场核查人员的判断。
 
 ## 兼容性
 

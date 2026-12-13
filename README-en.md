@@ -7,7 +7,7 @@
 
 # dsh-hidden-risk-map
 
-Current version `0.2.18`.
+Current version `0.2.19`.
 
 **Map every row of a safety hazard ledger onto candidate clauses of the major-accident-hazard determination standard — see which row is missing which clause, and why; the verdict stays with the reviewer.**
 
@@ -45,7 +45,6 @@ dsh plugin --profile <name> add dsh-hidden-risk-map
 - **Who it is for**: safety administrators and hazard-inspection roles; no command line required — hand it the material in chat.
 - **What you give it**: the source material the check works on (a table, register or document); the original is never modified. Excel can be converted to JSON/YAML first, in chat if the platform supports it.
 - **What it delivers**: a list of leads — which row, which article, why; checks that could not run are listed in `skipped` with the reason.
-- **What it does not do**: no compliance verdict, no liability finding, no replacement for the reviewer; it does not decide whether an item is a major accident hazard — that needs a site visit and professional judgement.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-flow-v5-dark.svg">
@@ -298,6 +297,15 @@ The check is pure local keyword matching and field comparison — no network req
 - **`dsh plugin add` refuses the package as incompatible.** The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-hidden-risk-map@<version> --dsh-version <runtime> --accept-risk`
 - **`check` reports `manifest-peers` as failed.** The static checker compares against a hard-coded peer range that predates the 0.2 line. The runtime enforces peer compatibility at install time, so the declared range is the correct one; this is a known upstream issue in `dsh-plugin-dev`.
 - **Reporting a bug.** Open an issue at <https://github.com/PerryLink/dsh-hidden-risk-map/issues> with the checker version and DSH host version, the command or tool call you used, and a minimal, redacted input plus the actual vs expected result. Never paste credentials, tokens, personal data or sealed evidence text into an issue.
+
+## What it does not do
+
+- **It does not issue findings of fact.** It lists only the differences it can point to inside the material, together with the basis it cites; it does not decide compliance, assign liability, or replace the reviewer. It does not decide whether an item is a major accident hazard, nor whether its industry classification or remediation is adequate — that needs a site visit and professional judgement. The conclusion stays with safety managers and site inspectors.
+- **It does not go online, call a model, or upload the material.** All checking happens locally (pure ESM, no network requests, no telemetry); the material never leaves your machine.
+- **It does not modify the source material.** The tool only reads the text you hand it; the original is never written, moved, or overwritten.
+- **Its rules cover only the clauses declared in the rule pack.** This pack implements 4 rules, HR-001–HR-004; anything the rules do not cover is not judged, a clean result is not proof of absence, and every check that could not run is listed in `skipped` with its reason. The mapping relies on a hand-curated literal keyword table, not on the text of the standard; wording the keywords do not cover falls into "no clause" or is missed, and needs manual review. It performs no site inspection.
+- **It accepts JSON/YAML input only.** It does not parse Excel, Word, PDF, or scanned pages, and does no OCR; convert Excel to JSON/YAML first. Input it cannot parse is reported as such, never guessed at.
+- **It does not promise to replace professional judgement.** An empty `issues` list is not a pass; read `issues` together with `skipped`, then apply the judgement of safety managers and site inspectors.
 
 ## Compatibility
 

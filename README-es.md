@@ -7,6 +7,8 @@
 
 # dsh-hidden-risk-map
 
+Versión actual `0.2.19`.
+
 **Lleva cada fila de un registro de riesgos a los artículos candidatos de la norma de determinación de riesgos mayores: obtiene «qué fila, qué artículo falta y por qué», y el veredicto queda en manos del revisor.**
 
 Comprobador de datos para DeepSeek Harness: lee un registro de riesgos (una fila por riesgo registrado, con las columnas que ese registro realmente trae), aplica el paquete de reglas versionado (HR-001..HR-004) mediante coincidencia literal de palabras clave y solo informa de las carencias que puede señalar fila por fila: sin veredicto de cumplimiento ni atribución de responsabilidad.
@@ -43,7 +45,6 @@ dsh plugin --profile <name> add dsh-hidden-risk-map
 - **Para quién**: administradores de seguridad y puestos de inspección de riesgos; no hace falta saber usar la línea de comandos, basta con entregarle el material en el chat.
 - **Qué le aporta**: el material original sobre el que trabaja la comprobación (una tabla, un registro o un documento); el original nunca se modifica. Excel puede convertirse antes a JSON/YAML, también en el chat si la plataforma lo permite.
 - **Qué entrega**: una lista de pistas —qué fila, qué artículo, por qué—; las comprobaciones que no pudieron ejecutarse se listan en `skipped` con su motivo.
-- **Qué no hace**: no dicta cumplimiento, no atribuye responsabilidad y no sustituye al revisor; tampoco decide si un asunto constituye un riesgo mayor: eso exige inspección en sitio y juicio profesional.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-flow-v5-dark.svg">
@@ -295,6 +296,15 @@ La comprobación es coincidencia local de palabras clave y comparación de campo
 - **`dsh plugin add` rechaza el paquete por incompatibilidad.** El rango de peers cubre `0.1.x` y `0.2.x`; fuera de él, conceda una exención explícita: `dsh plugin --profile <name> allow-version dsh-hidden-risk-map@<version> --dsh-version <runtime> --accept-risk`
 - **`check` informa `manifest-peers` como fallo.** El comprobador estático compara con un rango de peers fijo anterior a la línea 0.2; el runtime aplica la compatibilidad al instalar, así que el rango declarado es el correcto. Es un problema conocido de `dsh-plugin-dev`.
 - **Informar de un fallo.** Abra un issue en <https://github.com/PerryLink/dsh-hidden-risk-map/issues> con la versión del comprobador y del host DSH, el comando o llamada usada, y una entrada mínima y redactada junto al resultado real y el esperado. Nunca pegue credenciales, tokens, datos personales ni texto de evidencia sellada.
+
+## Lo que no hace
+
+- **No emite juicios de hecho.** Solo enumera las divergencias que puede señalar dentro del material y la base que cita; no dicta cumplimiento, no atribuye responsabilidad ni sustituye al revisor. No decide si un asunto constituye un riesgo de accidente mayor, ni si su clasificación sectorial o su corrección son adecuadas: eso exige inspección en sitio y juicio profesional. La conclusión queda en manos de responsables de seguridad e inspectores de campo.
+- **No se conecta a la red, no llama a ningún modelo ni sube el material.** Toda la comprobación ocurre en local (ESM puro, sin peticiones de red ni telemetría); el material no sale de su máquina.
+- **No modifica el material original.** La herramienta solo lee el texto que usted entrega; el original nunca se escribe, se mueve ni se sobrescribe.
+- **Sus reglas solo cubren las cláusulas declaradas en el paquete de reglas.** Este paquete implementa 4 reglas, HR-001–HR-004; lo que las reglas no cubren no se juzga, un resultado limpio no demuestra ausencia y cada comprobación que no pudo ejecutarse se lista en `skipped` con su motivo. El mapeo se basa en una tabla de palabras clave elaborada manualmente, no en el texto de la norma; las redacciones que las palabras clave no cubren caen en «sin cláusula» o se pierden, y requieren revisión manual. No realiza inspección en sitio.
+- **Solo acepta entradas JSON/YAML.** No analiza Excel, Word, PDF ni páginas escaneadas, y no hace OCR; convierta antes el Excel a JSON/YAML. Lo que no puede analizar lo informa como tal, nunca lo adivina.
+- **No promete sustituir el juicio profesional.** Una lista `issues` vacía no equivale a aprobado; lea `issues` junto con `skipped` y aplique el juicio de responsables de seguridad e inspectores de campo.
 
 ## Compatibilidad
 
