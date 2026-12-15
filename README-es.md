@@ -6,7 +6,7 @@
 
 # dsh-hidden-risk-map
 
-Versión actual `0.2.20`.
+Versión actual `0.2.21`.
 
 **Lleva cada fila de un registro de riesgos a los artículos candidatos de la norma de determinación de riesgos mayores: obtiene «qué fila, qué artículo falta y por qué», y el veredicto queda en manos del revisor.**
 
