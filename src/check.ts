@@ -159,17 +159,21 @@ function checkUnmapped(context: RuleContext): void {
 function checkIndustry(context: RuleContext): void {
   const ruleId = 'HR-002'
   const rule = ruleById(context.ruleset, ruleId)
-  const industry = typeof rule.params.industry === 'string' ? rule.params.industry.trim() : ''
+  const configuredIndustry = typeof rule.params.industry === 'string' ? rule.params.industry.trim() : ''
+  const industryField = typeof rule.params.industryField === 'string' ? rule.params.industryField.trim() : '所属行业'
   const matches = mapEntries(context)
   if (matches.length === 0) {
     context.skip(ruleId, '台账条目未命中任何条款，无法核对行业归属')
     return
   }
   const otherRegimes = paramStrings(rule, 'otherRegimes', ['危险化学品', '消防', '燃气', '特种设备'])
+  let checkedIndustry = false
+  let reported = false
   for (const match of matches) {
     const haystack = `${match.entry.text}\n${Object.values(match.entry.fields).join('\n')}`
     const regime = otherRegimes.find((term) => haystack.includes(term))
     if (regime !== undefined) {
+      reported = true
       context.add(
         ruleId,
         locatorOf(match.entry, '隐患描述'),
@@ -179,18 +183,22 @@ function checkIndustry(context: RuleContext): void {
       )
       continue
     }
+    const rowIndustry = configuredIndustry === '' && industryField !== '' ? (match.entry.fields[industryField] ?? '').trim() : ''
+    const industry = configuredIndustry !== '' ? configuredIndustry : rowIndustry
     if (industry === '') continue
+    checkedIndustry = true
     if (match.clause.industry === '' || match.clause.industry === industry) continue
+    reported = true
     context.add(
       ruleId,
       locatorOf(match.entry, '隐患描述'),
-      `条目命中「${match.clause.article}」，该条适用于「${match.clause.industry}」，而本机构配置的行业为「${industry}」`,
+      `条目命中「${match.clause.article}」，该条适用于「${match.clause.industry}」，而本企业行业为「${industry}」`,
       '应核对是否为本企业所属行业的判定条款',
-      '核对命中条款是否适用；也可能是条目本身跨行业，或本机构 industry 配置需要调整',
+      `核对命中条款是否适用；也可能是条目本身跨行业，或「${industryField}」栏/规则 industry 需要调整`,
     )
   }
-  if (industry === '') {
-    context.skip(ruleId, '规则库未配置 industry（本企业所属行业），未核对命中条款的行业归属')
+  if (!checkedIndustry && !reported) {
+    context.skip(ruleId, `规则库未配置 industry 且材料「${industryField}」栏没有行业值，未核对命中条款的行业归属`)
   }
 }
 
@@ -260,11 +268,11 @@ function checkClauseConcentration(context: RuleContext): void {
   }
 }
 
-const CHECKERS: readonly ((context: RuleContext) => void)[] = [
-  checkUnmapped,
-  checkIndustry,
-  checkRemediationFields,
-  checkClauseConcentration,
+const CHECKERS: readonly { rules: readonly string[]; run: (context: RuleContext) => void }[] = [
+  { rules: ['HR-001'], run: checkUnmapped },
+  { rules: ['HR-002'], run: checkIndustry },
+  { rules: ['HR-003'], run: checkRemediationFields },
+  { rules: ['HR-004'], run: checkClauseConcentration },
 ]
 
 /**
@@ -293,7 +301,19 @@ export function runCheck(input: HazardLedgerInput, ruleset: Ruleset, options: Ch
     },
   }
 
-  for (const checker of CHECKERS) checker(context)
+  const active = (ruleId: string): boolean => !disabled.has(ruleId) && (only.size === 0 || only.has(ruleId))
+  const rawAdd = context.add
+  context.add = (ruleId, locator, found, expected, fix) => {
+    if (active(ruleId)) rawAdd(ruleId, locator, found, expected, fix)
+  }
+  const rawSkip = context.skip
+  context.skip = (ruleId, reason) => {
+    if (active(ruleId)) rawSkip(ruleId, reason)
+  }
+  for (const checker of CHECKERS) {
+    if (!checker.rules.some(active)) continue
+    checker.run(context)
+  }
 
   const withNote = (reason: string): string => (options.skipNotes === undefined ? reason : `${reason}；${options.skipNotes}`)
   const skipped: Skipped[] = disabledAsSkipped(ruleset, [...disabled], withNote('该规则在当前配置中被禁用'))
@@ -303,11 +323,6 @@ export function runCheck(input: HazardLedgerInput, ruleset: Ruleset, options: Ch
     if (disabled.has(ruleId) || (options.onlyRules.length > 0 && !only.has(ruleId))) continue
     skipped.push({ rule: ruleId, reason: withNote(reason) })
     already.add(ruleId)
-  }
-  for (const rule of ruleset.rules) {
-    if (disabled.has(rule.id) || base.fired.has(rule.id) || already.has(rule.id)) continue
-    if (options.onlyRules.length > 0 && !only.has(rule.id)) continue
-    skipped.push({ rule: rule.id, reason: withNote('材料满足该检查的前置条件且未发现差异条目') })
   }
   if (options.onlyRules.length > 0) {
     const notSelected = ruleset.rules.filter((rule) => !only.has(rule.id) && !disabled.has(rule.id))
@@ -326,5 +341,6 @@ export function runCheck(input: HazardLedgerInput, ruleset: Ruleset, options: Ch
     checkedAt: options.checkedAt,
     issues: context.issues,
     skipped,
+    warnings: input.warnings,
   })
 }

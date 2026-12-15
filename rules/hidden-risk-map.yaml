@@ -38,7 +38,6 @@ rules:
       kind: derived-from-principle
       source: https://www.gov.cn/gongbao/2023/issue_10566/202307/content_6890788.html
     params:
-      tagField: 隐患类别
       clauses:
         - article: 第三条
           industry: 通用

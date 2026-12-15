@@ -156,6 +156,8 @@ Colunas de descrição conhecidas, pela ordem de leitura:
 隐患描述 · 隐患内容 · 问题描述 · 检查内容 · 描述 · text · description · content · hazard
 ```
 
+- **Os relatórios trazem avisos de leitura** — a saída da ferramenta inclui também um campo `warnings` (na vista e em `reportJson`) com avisos não fatais ao ler o material (colunas desconhecidas, datas/horas ilegíveis, campos em falta, etc.); é um vetor vazio quando não há avisos.
+
 ## Normas que segue
 
 | Documento | Número | Regras que o citam |
@@ -186,7 +188,7 @@ Todos os parâmetros ajustáveis são campos `Config` de Schemastery em `src/con
 
 Parâmetros por regra que vale a pena conhecer:
 
-- `HR-001` `clauses` — a tabela de artigos: `article`, `industry`, `excerpt` e as `keywords` que o selecionam. **As palavras-chave são um auxiliar editorial, não texto da norma.** Apontam uma frase do registo para um artigo candidato; acrescente o vocabulário da sua instalação a `keywords` à medida que o usar. `tagField` (por predefinição, o nome da coluna de categoria de risco do pacote incluído) escolhe a coluna de onde a categoria do risco é lida.
+- `HR-001` `clauses` — a tabela de artigos: `article`, `industry`, `excerpt` e as `keywords` que o selecionam. **As palavras-chave são um auxiliar editorial, não texto da norma.** Apontam uma frase do registo para um artigo candidato; acrescente o vocabulário da sua instalação a `keywords` à medida que o usar.
 - `HR-002` `industry` — a indústria da sua empresa. Vazio significa que a verificação setorial não pode ser executada e di-lo. `industryField` (por predefinição, o nome da coluna de indústria do pacote incluído) escolhe a coluna de indústria; `otherRegimes` enumera os tipos de risco que o artigo 2 remete a outras disposições.
 - `HR-003` `requiredFields` — as colunas de fecho da correção exigidas pelo seu procedimento. Vazio significa que a regra não é executada. A redação chinesa incluída para as três colunas de fecho habituais é:
 
@@ -309,7 +311,7 @@ A verificação é correspondência local de palavras-chave e comparação de ca
 
 | Superfície | Estado |
 |---|---|
-| Harness | Faixa de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificada para aceitar tanto `0.2.0-rc.2` quanto `0.2.1-rc.2`. `engines.dsh` é declarado como `>=0.2.1-0 <0.3.0` e o host aplica-o desde 0.2.1 |
+| Harness | Faixa de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificada para aceitar tanto `0.2.0-rc.2` quanto `0.2.1-rc.2`. `engines.dsh` é declarado como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` e o host aplica-o desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sem código nativo, sem rede, sem chamada ao modelo) |
 | Modo de ferramenta | Funciona em `native` e `ptc`; para um registo completo use `ptc` |

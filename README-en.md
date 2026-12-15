@@ -156,6 +156,8 @@ Known description columns, in reading order:
 隐患描述 · 隐患内容 · 问题描述 · 检查内容 · 描述 · text · description · content · hazard
 ```
 
+- **Reports include parser warnings** — the tool output also carries a `warnings` field (in both the ReportView and `reportJson`) collecting non-fatal notes from reading the material (unknown columns, unparseable timestamps, missing fields, and so on); it is an empty array when there are none.
+
 ## Standards it follows
 
 | Document | Number | Cited by rules |
@@ -186,7 +188,7 @@ All tunables are Schemastery `Config` fields in `src/config.ts` (changeable from
 
 Rule-level parameters worth knowing:
 
-- `HR-001` `clauses` — the article table: `article`, `industry`, `excerpt` and the `keywords` that select it. **The keywords are an editorial aid, not standard text.** They point a ledger sentence at a candidate article; add your site's own vocabulary to `keywords` as you use it. `tagField` (default: the shipped pack's hazard-category column name) selects the column the hazard category is read from.
+- `HR-001` `clauses` — the article table: `article`, `industry`, `excerpt` and the `keywords` that select it. **The keywords are an editorial aid, not standard text.** They point a ledger sentence at a candidate article; add your site's own vocabulary to `keywords` as you use it.
 - `HR-002` `industry` — your enterprise's industry. Empty means the industry check cannot run and says so. `industryField` (default: the shipped pack's industry column name) selects the industry column; `otherRegimes` lists the hazard types article 2 hands to other provisions.
 - `HR-003` `requiredFields` — the remediation-closure columns your procedure requires. Empty means the rule does not run. For a Chinese ledger, the shipped wording for the three common closure columns is shown after this list.
 - `HR-004` `maxHitsPerClause` — flag a clause hit by more than this many rows; `0` disables it.
@@ -310,7 +312,7 @@ The check is pure local keyword matching and field comparison — no network req
 
 | Surface | Status |
 |---|---|
-| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.3.0` and is enforced by the host since 0.2.1 |
+| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` and is enforced by the host since 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | All (plain ESM; no native code, no network, no model call) |
 | Tool mode | Works in `native` and `ptc`; for a whole ledger use `ptc` |

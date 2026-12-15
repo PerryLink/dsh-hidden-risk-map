@@ -156,6 +156,8 @@ Columnas de descripción conocidas, en orden de lectura:
 隐患描述 · 隐患内容 · 问题描述 · 检查内容 · 描述 · text · description · content · hazard
 ```
 
+- **Los informes incluyen avisos de lectura** — la salida de la herramienta también trae un campo `warnings` (en la vista y en `reportJson`) con avisos no fatales al leer el material (columnas desconocidas, fechas y horas ilegibles, campos ausentes, etc.); es un arreglo vacío si no hay ninguno.
+
 ## Normas que sigue
 
 | Documento | Número | Reglas que lo citan |
@@ -186,7 +188,7 @@ Todos los parámetros ajustables son campos `Config` de Schemastery en `src/conf
 
 Parámetros por regla que conviene conocer:
 
-- `HR-001` `clauses` — la tabla de artículos: `article`, `industry`, `excerpt` y los `keywords` que lo seleccionan. **Las palabras clave son una ayuda editorial, no texto de la norma.** Señalan una frase del registro hacia un artículo candidato; añada el vocabulario propio de su planta a `keywords` según lo use. `tagField` (por defecto, el nombre de columna de categoría de riesgo del paquete incluido) elige la columna de la que se lee la categoría del riesgo.
+- `HR-001` `clauses` — la tabla de artículos: `article`, `industry`, `excerpt` y los `keywords` que lo seleccionan. **Las palabras clave son una ayuda editorial, no texto de la norma.** Señalan una frase del registro hacia un artículo candidato; añada el vocabulario propio de su planta a `keywords` según lo use.
 - `HR-002` `industry` — la industria de su empresa. Vacío significa que la comprobación sectorial no puede ejecutarse y lo dice. `industryField` (por defecto, el nombre de columna de industria del paquete incluido) elige la columna de industria; `otherRegimes` enumera los tipos de riesgo que el artículo 2 remite a otras disposiciones.
 - `HR-003` `requiredFields` — las columnas de cierre de la corrección que exige su procedimiento. Vacío significa que la regla no se ejecuta. La redacción china incluida para las tres columnas de cierre habituales es:
 
@@ -309,7 +311,7 @@ La comprobación es coincidencia local de palabras clave y comparación de campo
 
 | Superficie | Estado |
 |---|---|
-| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.3.0` y el host lo aplica desde 0.2.1 |
+| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` y el host lo aplica desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sin código nativo, sin red, sin llamada al modelo) |
 | Modo de herramienta | Funciona en `native` y `ptc`; para un registro completo use `ptc` |
