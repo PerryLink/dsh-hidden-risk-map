@@ -6,7 +6,7 @@
 
 # dsh-hidden-risk-map
 
-Versão atual `0.2.22`.
+Versão atual `0.2.23`.
 
 **Leva cada linha de um registo de riscos aos artigos candidatos da norma de determinação de riscos maiores — mostra «que linha, que artigo falta e porquê», e o veredicto fica com o revisor.**
 
