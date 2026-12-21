@@ -1,3 +1,5 @@
+> **P0 法规时效预警（2026-05-01）** — 涉危化品重大隐患判定交叉引用须对齐 2026-05-01 施行的《中华人民共和国危险化学品安全法》（主席令第 64 号）。
+
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-hidden-risk-map/main/docs/assets/dsh-hidden-risk-map-tool-card-2026-12-13.png" width="100%" alt="dsh-hidden-risk-map 真实工具结果卡片：DeepSeek Harness Web UI 中 hidden_risk_map 工具调用展开后的输入参数与输出映射报告">
