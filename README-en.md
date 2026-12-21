@@ -6,7 +6,7 @@
 
 # dsh-hidden-risk-map
 
-Current version `0.2.23`.
+Current version `0.2.24`.
 
 **Map every row of a safety hazard ledger onto candidate clauses of the major-accident-hazard determination standard — see which row is missing which clause, and why; the verdict stays with the reviewer.**
 
