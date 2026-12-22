@@ -1,7 +1,7 @@
 {
   "name": "dsh-hidden-risk-map",
   "version": "0.2.24",
-  "description": "安全隐患台账→《工贸企业重大事故隐患判定标准》（应急管理部令第10号）条款映射提示（仅提示差异，不作出定性结论）",
+  "description": "DeepSeek Harness 纯本地只读安全隐患台账核查插件，将隐患描述逐行映射至《工贸企业重大事故隐患判定标准》（应急管理部令第10号）候选条款并列明未映射与缺项",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -29,7 +29,8 @@
     "docs/assets/quickstart.png",
     "docs/assets/dsh-hidden-risk-map-tool-card-2026-12-13.png",
     "samples",
-    "TROUBLESHOOTING.md"
+    "TROUBLESHOOTING.md",
+    "docs/*.md"
   ],
   "scripts": {
     "check": "pnpm run typecheck && pnpm test && pnpm run check:citations && pnpm run check:readmes && pnpm run verify:self-contained && pnpm run check:lockfile",
@@ -70,9 +71,9 @@
     "dsh",
     "dsh-plugin",
     "cordis",
-    "hidden",
-    "risk",
-    "map"
+    "hidden-risk",
+    "hazard-mapping",
+    "safety-check"
   ],
   "author": {
     "name": "PerryLink"
