@@ -1,6 +1,6 @@
 {
   "name": "dsh-hidden-risk-map",
-  "version": "0.2.24",
+  "version": "0.2.25",
   "description": "DeepSeek Harness 纯本地只读安全隐患台账核查插件，将隐患描述逐行映射至《工贸企业重大事故隐患判定标准》（应急管理部令第10号）候选条款并列明未映射与缺项",
   "type": "module",
   "main": "lib/index.mjs",
