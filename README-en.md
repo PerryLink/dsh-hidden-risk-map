@@ -5,7 +5,7 @@
 [中文](README.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Offline read-only local plugin
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Offline read-only local plugin
 <!-- automd:compat -->
 
 > **P0 Regulatory Freshness Notice (2026-05-01)**: Cross-references to major hazardous-chemical hazard determinations must align with the *Hazardous Chemicals Safety Law of the PRC* (Presidential Order No. 64), effective 2026-05-01.
@@ -84,7 +84,7 @@ Plugin-level keys include `rulesFile`, `disabledRules`, `onlyRules`, `skipNotes`
 
 ## Compatibility
 
-- **Host & Runtime**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0`, Node.js `>=24.9.0 <25`, and `pnpm@11.7.0`.
+- **Host & Runtime**: DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0`, Node.js `>=24.9.0 <25`, and `pnpm@11.7.0`.
 - **History**: See [CHANGELOG.md](CHANGELOG.md).
 
 ## Extensions & Advanced Usage
