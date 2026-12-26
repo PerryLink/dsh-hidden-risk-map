@@ -28,6 +28,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline re
 dsh plugin --profile <name> add dsh-hidden-risk-map
 ```
 
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/HR-001-unsafe.json`)*
+
+
 2. Enable it in your profile patch (works out of the box with `rules/hidden-risk-map.yaml`):
 
 ```yaml
@@ -39,11 +46,16 @@ dsh plugin --profile <name> add dsh-hidden-risk-map
 3. Verify registration and run the bundled sample (run `pnpm run build` first to emit `lib/`):
 
 ```sh
+# macOS / Linux
 dsh --profile <name> --dump-config | grep 'dsh-hidden-risk-map'
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String 'dsh-hidden-risk-map'
 node samples/quickstart/run.mjs --json
 ```
 
 Expected output summary: `{"tool":"hidden_risk_map","issueCount":1,"summary":{"error":0,"warn":1,"info":0},"skippedCount":3}` (matching `samples/quickstart/expected/result.json`). Uninstall via `dsh plugin --profile <name> remove dsh-hidden-risk-map`.
+
+**First-run chat prompt:** *"Check my hidden-hazard register with `hidden_risk_map` and list entries missing owners, due dates, or closure status."*
 
 ## Core Capabilities
 
