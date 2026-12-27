@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
 <!-- automd:compat -->
 
 > **P0 法规时效预警（2026-05-01）**：涉危化品重大隐患判定交叉引用须对齐 2026-05-01 施行的《中华人民共和国危险化学品安全法》（主席令第 64 号）。
@@ -57,6 +57,11 @@ node samples/quickstart/run.mjs --json
 
 **首跑对话示例**：*「用 `hidden_risk_map` 核验我的隐患排查治理台账，列出责任人、整改期限或闭环状态缺失的条目。」*
 
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+
 ## 核心能力
 
 - **未映射行显式暴露**：`HR-001` 将未匹配到任何条款关键词的台账行逐条列出并标明可能原因，避免关键词检索静默漏报而被误读为「零隐患」。
@@ -96,7 +101,7 @@ node samples/quickstart/run.mjs --json
 
 ## 兼容性
 
-- **宿主与运行时**：DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0`、Node.js `>=24.9.0 <25`、包管理器 `pnpm@11.7.0`。
+- **宿主与运行时**：DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0`、Node.js `>=24.9.0 <25`、包管理器 `pnpm@11.7.0`。
 - **变更记录**：版本演进与历史调整见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 扩展与进阶
