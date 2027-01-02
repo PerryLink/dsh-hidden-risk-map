@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Major hazard clause mapping",
-    "description": "Map every row of a safety hazard ledger onto candidate clauses of the major-accident-hazard determination standard — see which row is missing which clause, and why; the verdict stays with the reviewer."
+    "description": "Map every row of a safety hazard ledger onto candidate clauses of the major-accident-hazard determination standard — see which row is missing which clause, and why; the verdict stays with the reviewer.",
+    "detail": "docs/MARKET-en.md"
   }
 }
